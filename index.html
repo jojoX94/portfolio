@@ -229,6 +229,8 @@ footer{background:#f4eddc;color:#44514a;font-family:Inter,system-ui,sans-serif}
 .pj h3{font-size:clamp(22px,2vw,28px)}
 .pj::after{content:"";position:absolute;top:8px;right:10px;width:11px;height:11px;border-radius:50%;background:#8b8f86;border:1.5px solid #16221d}
 .pj::before{background:#8b8f86}
+video.ab-img{aspect-ratio:896/1200;object-fit:cover}
+video.pj-img{aspect-ratio:1376/768;object-fit:cover}
 </style>
 </head>
 <body>
@@ -237,7 +239,7 @@ footer{background:#f4eddc;color:#44514a;font-family:Inter,system-ui,sans-serif}
 </div></nav>
 
 <header class="hero" id="accueil">
-<img class="hero-img" src="assets/hero-vieux-quebec.jpg" width="1376" height="768" fetchpriority="high" alt="Josué, dessiné en personnage, salue depuis un balcon du Vieux-Québec en hiver.">
+<video class="hero-img" poster="assets/hero-vieux-quebec.jpg" src="assets/hero-vieux-quebec.mp4" muted loop playsinline preload="auto" autoplay aria-label="Josué, dessiné en personnage, salue depuis un balcon du Vieux-Québec en hiver."></video>
 <div class="wrap">
 <div class="copy">
 <p class="kicker rise" style="--i:0">Développeur web &amp; mobile</p>
@@ -251,7 +253,7 @@ footer{background:#f4eddc;color:#44514a;font-family:Inter,system-ui,sans-serif}
 
 <section class="s2" id="a-propos">
 <div class="wrap ab">
-<img class="ab-img" src="assets/a-propos-bureau.jpg" width="896" height="1200" loading="lazy" alt="Josué, dessiné en personnage, travaille sur son portable près d'une fenêtre qui donne sur le Vieux-Québec sous la neige.">
+<video class="ab-img" poster="assets/a-propos-bureau.jpg" src="assets/a-propos-bureau.mp4" muted loop playsinline preload="none" aria-label="Josué, dessiné en personnage, travaille sur son portable près d'une fenêtre qui donne sur le Vieux-Québec sous la neige."></video>
 <div class="ab-txt">
 <p class="num">01 · À propos</p>
 <h2 class="thin">Bonjour, je suis <em>Josué</em>&nbsp;!</h2>
@@ -284,7 +286,7 @@ footer{background:#f4eddc;color:#44514a;font-family:Inter,system-ui,sans-serif}
 <section class="s2" id="contact">
 <p class="ct-lead">Je cherche un poste de développeur à Québec, sur place ou en mode hybride. Écrivez-moi, je réponds vite.</p>
 <div class="ct">
-<img class="ct-img" src="assets/contact-toits.jpg" width="1584" height="672" loading="lazy" alt="Josué, dessiné en personnage, salue depuis une lucarne au-dessus des toits du Vieux-Québec, au coucher du soleil.">
+<video class="ct-img" poster="assets/contact-toits.jpg" src="assets/contact-toits.mp4" muted loop playsinline preload="none" aria-label="Josué, dessiné en personnage, salue depuis une lucarne au-dessus des toits du Vieux-Québec, au coucher du soleil."></video>
 <div class="ct-in">
 <h2>Restons en contact</h2>
 <ul class="ct-list">
@@ -307,7 +309,7 @@ const projects=[
 ["Location entre particuliers","Des fonctionnalités pour une plateforme web de location de logements lancée en Afrique.","Ingenosya, stage · 2021-2022",["React","Material UI","Node.js","Express","MongoDB","TypeScript"]],
 ["Rendez-vous et événements","Une appli mobile sur mesure pour gérer les rendez-vous, les projets et les événements d'un client.","Travailleur autonome · 2021",["React Native"]]
 ];
-document.getElementById('projects').innerHTML=projects.map(([t,d,m,tech])=>`<article class="pj"><p class="meta">${esc(m)}</p><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${tech.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')+'<img class="pj-img" src="assets/projets-grenier.jpg" width="1376" height="768" loading="lazy" alt="Josué, dessiné en personnage, montre des maquettes d\'applis épinglées sur un tableau de liège, dans un grenier du Vieux-Québec.">';
+document.getElementById('projects').innerHTML=projects.map(([t,d,m,tech])=>`<article class="pj"><p class="meta">${esc(m)}</p><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${tech.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')+'<video class="pj-img" poster="assets/projets-grenier.jpg" src="assets/projets-grenier.mp4" muted loop playsinline preload="none" aria-label="Josué, dessiné en personnage, montre des maquettes d\'applis épinglées sur un tableau de liège, dans un grenier du Vieux-Québec."></video>';
 
 const steps=[
 ["2021","Développeur React Native","Travailleur autonome · Antananarivo","dev"],
@@ -335,6 +337,14 @@ document.getElementById('school').innerHTML=school.map(([a,b])=>`<div><strong>${
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.ab-img,.ab-side>div,.pj-img,.tl li,.dip div').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+}
+</script>
+<script>
+{
+// Animations du personnage : lecture seulement quand la section est visible, jamais si l'utilisateur a demandé moins de mouvement
+const vids=[...document.querySelectorAll('video[poster]')];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
+else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vids.forEach(v=>io.observe(v))}
 }
 </script>
 </body>
