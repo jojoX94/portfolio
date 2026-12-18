@@ -125,6 +125,52 @@ footer{background:var(--grass2);color:#eaffea;text-align:center;padding:22px 20p
 .steps li{grid-template-columns:minmax(0,1fr);gap:8px}.when{justify-self:start}
 .links{margin-left:0}
 }
+/* Sections à propos, projets, contact : même style que le héros */
+.s2{color:#16221d;font-family:Inter,system-ui,sans-serif;font-weight:400}
+.s2 .num{font:600 clamp(13px,1.2vw,16px)/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px;color:#6e1a37}
+.s2 h2{font:300 clamp(40px,6.2vw,84px)/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:inherit}
+.s2 h2 em{font-style:normal;color:#6e1a37}
+#a-propos{background:#b9cbbb;padding:clamp(56px,8vw,110px) 0}
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ab-img{display:block;width:100%;height:auto;border-radius:28px;border:6px solid #6e1a37;box-shadow:0 18px 40px rgba(22,34,29,.25)}
+.ab-txt p{font-size:clamp(17px,1.35vw,20px);line-height:1.65;max-width:34em}
+.ab-txt h2{margin-bottom:26px}
+.ab-txt p+p{margin-top:14px}
+.ab-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-top:1px solid rgba(22,34,29,.45)}
+.ab-facts div{padding:18px 16px 0 0}
+.ab-facts strong{display:block;font:300 clamp(30px,3.6vw,50px)/1.05 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;color:#6e1a37}
+.ab-facts span{font:500 13px/1.3 Montserrat,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#projets{background:#f4eddc;padding:clamp(56px,8vw,110px) 0}
+.pj-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(32px,5vw,64px)}
+.pj-top p.lead{font-size:clamp(17px,1.35vw,20px);margin-top:20px;max-width:26em}
+.pj-img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 40px rgba(22,34,29,.22)}
+.pj-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.pj{background:#fbf7ec;border:1.5px solid #16221d;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:5px 5px 0 rgba(22,34,29,.16)}
+.pj .meta{font:600 12px/1.3 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6e1a37}
+.pj h3{font:400 26px/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#16221d}
+.pj p{font-size:16px;line-height:1.55}
+.pj ul{margin:auto 0 0;padding:8px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.pj li{font:500 12px/1 Montserrat,system-ui,sans-serif;border:1px solid #16221d;border-radius:3px;padding:5px 8px}
+.ct{position:relative;background:#16221d;color:#fff;overflow:hidden;padding:0}
+.ct-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block}
+.ct::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(14,22,19,.78) 0%,rgba(14,22,19,.58) 38%,rgba(14,22,19,0) 66%)}
+.ct .wrap{position:relative;z-index:2;max-width:none;padding:80px 8vw;min-height:max(560px,42.4vw);display:flex;align-items:center}
+.ct .copy{max-width:640px}
+.ct .num{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.ct h2{color:#fff;font-size:clamp(48px,8.4vw,132px);line-height:.92;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.ct p.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.6;margin:22px 0 22px;max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.ct-list{list-style:none;margin:0 0 28px;padding:0;max-width:26em;border-top:1px solid rgba(255,255,255,.6)}
+.ct-list li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.6);font-size:17px}
+.ct-list b{font:600 12px/1.3 Montserrat,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;min-width:8em}
+.ct-list a{color:#fff}
+@media(max-width:820px){
+.ab,.pj-top{grid-template-columns:minmax(0,1fr)}
+.ab-img{max-width:420px;margin:0 auto}
+.ab-facts{grid-template-columns:minmax(0,1fr)}
+.ct-img{position:static;height:auto;aspect-ratio:1584/672;object-position:center}
+.ct::after{display:none}
+.ct .wrap{min-height:0;padding:28px 24px 48px}
+}
 </style>
 </head>
 <body>
@@ -145,19 +191,21 @@ footer{background:var(--grass2);color:#eaffea;text-align:center;padding:22px 20p
 </header>
 
 
-<section class="green" id="a-propos">
-<div class="wrap intro-box">
-<div class="about">
-<h2>À propos de moi</h2>
-<p style="margin-top:18px">Je suis développeur web et mobile. J'ai passé 17 mois comme développeur mobile à temps plein, et je travaille surtout en React Native, React, Node.js et TypeScript.</p>
+<section class="s2" id="a-propos">
+<div class="wrap ab">
+<img class="ab-img" src="assets/a-propos-bureau.jpg" width="896" height="1200" loading="lazy" alt="Josué, dessiné en personnage, travaille sur son portable près d'une fenêtre qui donne sur le Vieux-Québec sous la neige.">
+<div class="ab-txt">
+<p class="num">01 · À propos</p>
+<h2>Bonjour, je suis <em>Josué</em>&nbsp;!</h2>
+<p>Je suis développeur web et mobile. J'ai passé 17 mois comme développeur mobile à temps plein, et je travaille surtout en React Native, React, Node.js et TypeScript.</p>
 <p>Avant de revenir au code, j'ai été technicien de soutien informatique à Québec pendant deux ans. Ça m'a appris à écouter les utilisateurs et à prendre la sécurité au sérieux, deux choses que j'apporte dans chaque appli.</p>
-<div class="facts">
-<div class="fact"><strong>2 ans +</strong><span>en développement</span></div>
-<div class="fact"><strong>5</strong><span>projets web et mobile</span></div>
-<div class="fact"><strong>Maîtrise</strong><span>en informatique</span></div>
+<div class="ab-facts">
+<div><strong>2 ans +</strong><span>en développement</span></div>
+<div><strong>5</strong><span>projets web et mobile</span></div>
+<div><strong>Maîtrise</strong><span>en informatique</span></div>
 </div>
 </div>
- </div>
+</div>
 </section>
 
 <section id="competences">
@@ -167,10 +215,17 @@ footer{background:var(--grass2);color:#eaffea;text-align:center;padding:22px 20p
 </div>
 </section>
 
-<section class="path" id="projets" style="background:var(--sky2)">
+<section class="s2" id="projets">
 <div class="wrap">
-<div class="head"><h2>Ce que j'ai construit</h2><p>Des applis faites pour des clients et des employeurs, du prototype à la livraison.</p></div>
-<div class="projects" id="projects"></div>
+<div class="pj-top">
+<div>
+<p class="num">02 · Projets</p>
+<h2>Ce que j'ai construit</h2>
+<p class="lead">Des applis faites pour des clients et des employeurs, du prototype à la livraison.</p>
+</div>
+<img class="pj-img" src="assets/projets-grenier.jpg" width="1376" height="768" loading="lazy" alt="Josué, dessiné en personnage, montre des maquettes d'applis épinglées sur un tableau de liège, dans un grenier du Vieux-Québec.">
+</div>
+<div class="pj-list" id="projects"></div>
 </div>
 </section>
 
@@ -182,16 +237,19 @@ footer{background:var(--grass2);color:#eaffea;text-align:center;padding:22px 20p
 </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="s2 ct" id="contact">
+<img class="ct-img" src="assets/contact-toits.jpg" width="1584" height="672" loading="lazy" alt="Josué, dessiné en personnage, salue depuis une lucarne au-dessus des toits du Vieux-Québec, au coucher du soleil.">
 <div class="wrap">
-<div>
-<h2>On construit quelque chose ensemble ?</h2>
-<p style="margin-top:14px;font-size:19px">Je cherche un poste de développeur à Québec, sur place ou en mode hybride. Écrivez-moi, je réponds vite.</p>
-</div>
-<ul class="cl">
+<div class="copy">
+<p class="num">Contact</p>
+<h2>Restons en contact</h2>
+<p class="lead">Je cherche un poste de développeur à Québec, sur place ou en mode hybride. Écrivez-moi, je réponds vite.</p>
+<ul class="ct-list">
 <li><b>Ville</b>Québec, QC</li>
 <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/josue123/">linkedin.com/in/josue123</a></li>
 </ul>
+<a class="btn main" href="https://www.linkedin.com/in/josue123/">M'écrire sur LinkedIn</a>
+</div>
 </div>
 </section>
 
@@ -209,21 +267,14 @@ const skills=[
 ];
 document.getElementById('bricks').innerHTML=skills.map(([g,l],i)=>`<div class="row"><h3>${esc(g)}</h3><div class="pile">${l.map((s,j)=>`<span class="brick b${(i+j)%6}">${esc(s)}</span>`).join('')}</div></div>`).join('');
 
-const ic={
-phone:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="16" y="4" width="28" height="52" rx="7" fill="#10223f"/><rect x="19" y="10" width="22" height="36" rx="3" fill="#fff"/><circle cx="30" cy="51" r="2.5" fill="#fff"/><rect x="22" y="14" width="16" height="5" rx="2" fill="#1f6fe5"/><rect x="22" y="22" width="12" height="4" rx="2" fill="#ffc93c"/><rect x="22" y="29" width="14" height="4" rx="2" fill="#3cc47c"/></svg>',
-cam:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="16" width="44" height="32" rx="8" fill="#10223f"/><circle cx="30" cy="32" r="11" fill="#fff"/><circle cx="30" cy="32" r="6" fill="#1f6fe5"/><rect x="38" y="20" width="9" height="5" rx="2" fill="#ff5a5f"/></svg>',
-cart:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 14 H16 L22 40 H46 L52 20 H18" fill="none" stroke="#10223f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="49" r="4.5" fill="#10223f"/><circle cx="43" cy="49" r="4.5" fill="#10223f"/><rect x="24" y="24" width="10" height="10" rx="2" fill="#ff9f1c"/><rect x="36" y="24" width="9" height="10" rx="2" fill="#3cc47c"/></svg>',
-house:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30 L30 10 L52 30" fill="none" stroke="#10223f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="28" width="32" height="24" rx="3" fill="#fff" stroke="#10223f" stroke-width="4"/><rect x="25" y="36" width="10" height="16" rx="2" fill="#1f6fe5"/></svg>',
-cal:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="12" width="44" height="40" rx="7" fill="#fff" stroke="#10223f" stroke-width="4"/><rect x="8" y="12" width="44" height="11" rx="5" fill="#ff5a5f"/><g fill="#10223f"><rect x="16" y="30" width="7" height="6" rx="2"/><rect x="27" y="30" width="7" height="6" rx="2"/><rect x="38" y="30" width="7" height="6" rx="2"/><rect x="16" y="40" width="7" height="6" rx="2"/></g><rect x="27" y="40" width="7" height="6" rx="2" fill="#1f6fe5"/></svg>'
-};
 const projects=[
-["Gestion de prospects","Une appli multiplateforme pour suivre les clients potentiels d'une équipe de vente.","MadiApps · 2022-2023",["React Native","Redux"],"phone","#cfe6ff"],
-["Photos avec une GoPro","Une appli mobile pour capturer et retoucher des images prises avec une caméra GoPro.","MadiApps · 2022-2023",["Flutter","Dart"],"cam","#ffe1e2"],
-["Boutique en ligne","Une appli mobile de commerce électronique pour une entreprise cliente.","MadiApps · 2022-2023",["React Native","Flutter"],"cart","#ffedd1"],
-["Location entre particuliers","Des fonctionnalités pour une plateforme web de location de logements lancée en Afrique.","Ingenosya, stage · 2021-2022",["React","Material UI","Node.js","Express","MongoDB","TypeScript"],"house","#d6f5e3"],
-["Rendez-vous et événements","Une appli mobile sur mesure pour gérer les rendez-vous, les projets et les événements d'un client.","Travailleur autonome · 2021",["React Native"],"cal","#e7defc"]
+["Gestion de prospects","Une appli multiplateforme pour suivre les clients potentiels d'une équipe de vente.","MadiApps · 2022-2023",["React Native","Redux"]],
+["Photos avec une GoPro","Une appli mobile pour capturer et retoucher des images prises avec une caméra GoPro.","MadiApps · 2022-2023",["Flutter","Dart"]],
+["Boutique en ligne","Une appli mobile de commerce électronique pour une entreprise cliente.","MadiApps · 2022-2023",["React Native","Flutter"]],
+["Location entre particuliers","Des fonctionnalités pour une plateforme web de location de logements lancée en Afrique.","Ingenosya, stage · 2021-2022",["React","Material UI","Node.js","Express","MongoDB","TypeScript"]],
+["Rendez-vous et événements","Une appli mobile sur mesure pour gérer les rendez-vous, les projets et les événements d'un client.","Travailleur autonome · 2021",["React Native"]]
 ];
-document.getElementById('projects').innerHTML=projects.map(([t,d,m,tech,i,bg])=>`<article class="card"><div class="pic" style="background:${bg}">${ic[i]}</div><p class="meta">${esc(m)}</p><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${tech.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('projects').innerHTML=projects.map(([t,d,m,tech])=>`<article class="pj"><p class="meta">${esc(m)}</p><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${tech.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 
 const steps=[
 ["2021","Développeur React Native","Travailleur autonome · Antananarivo","dev"],
@@ -250,7 +301,7 @@ document.getElementById('school').innerHTML=school.map(([a,b])=>`<div><strong>${
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('section .head,.card,.row,.steps li,.school div,.fact,.cl li').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+document.querySelectorAll('section .head,.pj,.ab-img,.pj-img,.row,.steps li,.school div,.ab-facts div,.ct-list li').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 }
 </script>
 </body>
